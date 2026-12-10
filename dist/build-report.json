@@ -1,44 +1,54 @@
 {
   "sources": {
     "custom_adblock": {
-      "url": "https://raw.githubusercontent.com/217heidai/adblockfilters/main/rules/adblockmihomo.yaml",
-      "parsed_rules": 241710,
+      "url": "https://raw.githubusercontent.com/217heidai/adblockfilters/dist/adblockmihomo.yaml",
+      "parsed_rules": 278558,
+      "fetch_status": "validated"
+    },
+    "damengzhu_jiekouad": {
+      "url": "https://raw.githubusercontent.com/damengzhu/banad/main/jiekouAD.txt",
+      "parsed_rules": 4510,
+      "fetch_status": "validated"
+    },
+    "dd_ad_supplement": {
+      "url": "https://raw.githubusercontent.com/afwfv/DD-AD/main/rule/DD-AD.txt",
+      "parsed_rules": 967,
       "fetch_status": "validated"
     }
   },
-  "total_rules": 241700,
+  "total_rules": 281517,
   "behavior_split": {
-    "domains": 241700,
+    "domains": 281517,
     "misc": 0
   },
   "expanded_rules": {
     "path": "dist/reject-expanded.yaml",
-    "rules": 241700
+    "rules": 281517
   },
   "action_rule_parts": [
     {
       "path": "dist/reject-with-action-part-1.list",
-      "rules": 59976,
-      "bytes": 2536678
+      "rules": 70296,
+      "bytes": 2951861
     },
     {
       "path": "dist/reject-with-action-part-2.list",
-      "rules": 60334,
-      "bytes": 2536661
+      "rules": 70851,
+      "bytes": 2951869
     },
     {
       "path": "dist/reject-with-action-part-3.list",
-      "rules": 60290,
-      "bytes": 2536667
+      "rules": 69738,
+      "bytes": 2951872
     },
     {
       "path": "dist/reject-with-action-part-4.list",
-      "rules": 61100,
-      "bytes": 2536801
+      "rules": 70632,
+      "bytes": 2951948
     }
   ],
   "validation": {
-    "mihomo": "v1.19.29",
+    "mihomo": "v1.19.33",
     "artifacts": "passed",
     "core": "passed"
   }
