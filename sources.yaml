@@ -1,12 +1,29 @@
 sources:
-  # Keep the selected single-source policy, with no additional allowlist.
-  # BlackMatrix7 Privacy normal/domain files are intentionally split;
-  # a small normal payload alone does not indicate upstream truncation.
+  # Primary 217heidai dist artifact (migrated from main/rules on 2026-11-20),
+  # supplemented with active domestic-app rules from damengzhu and DD-AD.
   - name: custom_adblock
-    url: https://raw.githubusercontent.com/217heidai/adblockfilters/main/rules/adblockmihomo.yaml
+    url: https://raw.githubusercontent.com/217heidai/adblockfilters/dist/adblockmihomo.yaml
     parser: domain_payload
     max_bytes: 20000000
     max_rules: 750000
     required_types: [DOMAIN-SUFFIX]
     min_rules: 150000
     max_drop_ratio: 0.35
+
+  - name: damengzhu_jiekouad
+    url: https://raw.githubusercontent.com/damengzhu/banad/main/jiekouAD.txt
+    parser: auto
+    max_bytes: 2000000
+    max_rules: 50000
+    required_types: [DOMAIN-SUFFIX]
+    min_rules: 1000
+    max_drop_ratio: 0.45
+
+  - name: dd_ad_supplement
+    url: https://raw.githubusercontent.com/afwfv/DD-AD/main/rule/DD-AD.txt
+    parser: auto
+    max_bytes: 1000000
+    max_rules: 10000
+    required_types: [DOMAIN-SUFFIX]
+    min_rules: 100
+    max_drop_ratio: 0.50

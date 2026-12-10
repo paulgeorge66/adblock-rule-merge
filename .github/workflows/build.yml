@@ -45,14 +45,29 @@ jobs:
           key: sources-v2-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: sources-v2-
 
+      - name: Check upstream 217heidai freshness
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          COMMIT_DATE=$(gh api repos/217heidai/adblockfilters/commits/dist --jq '.commit.committer.date' 2>/dev/null || true)
+          if [ -n "$COMMIT_DATE" ]; then
+            AGE_DAYS=$(( ( $(date -u +%s) - $(date -u -d "$COMMIT_DATE" +%s) ) / 86400 ))
+            echo "217heidai/adblockfilters dist last updated: $COMMIT_DATE (${AGE_DAYS}d ago)"
+            if [ "$AGE_DAYS" -gt 7 ]; then
+              echo "::warning::217heidai/adblockfilters dist branch has not updated for ${AGE_DAYS} days"
+            fi
+          else
+            echo "::warning::Could not query 217heidai/adblockfilters dist commit date"
+          fi
+
       - name: Build rule provider
         run: python -m adblock_merge.builder
 
       - name: Download mihomo
         run: |
           curl --fail --location --retry 3 --output mihomo.gz \
-            https://github.com/MetaCubeX/mihomo/releases/download/v1.19.29/mihomo-linux-amd64-compatible-v1.19.29.gz
-          echo "5612e698e96c8b8ad15abc4c0a4f098eba9234354b4f248cb97f2528e215b094  mihomo.gz" | sha256sum --check
+            https://github.com/MetaCubeX/mihomo/releases/download/v1.19.33/mihomo-linux-amd64-compatible-v1.19.33.gz
+          echo "386508bfb1c72c43b6a0eda73708ecdce82546581b0ebcb16366c53757c622b6  mihomo.gz" | sha256sum --check
           gunzip mihomo.gz
           chmod +x mihomo
           ./mihomo -v

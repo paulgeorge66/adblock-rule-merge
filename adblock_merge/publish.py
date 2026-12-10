@@ -9,6 +9,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 import yaml
+from .builder import ParsedRule, validate_protected_domains
 
 ROOT = Path(__file__).resolve().parent.parent
 LIMITS = {"reject-domains.mrs": 4_000_000, "direct-domains.mrs": 2_000_000, "proxy-domains.mrs": 1_000_000}
@@ -100,9 +101,20 @@ def main():
     dist = ROOT / "dist"
     (ROOT / ".cache").mkdir(exist_ok=True)
     artifacts = validate_artifacts(dist)
+    domain_rules = [
+        ParsedRule("DOMAIN-SUFFIX", line[2:]) if line.startswith("+.") else ParsedRule("DOMAIN", line)
+        for line in (dist / "reject-domains.list").read_text(encoding="utf-8").splitlines()
+        if line
+    ]
+    misc_rules = [
+        ParsedRule(*line.split(",", 1))
+        for line in (dist / "reject-misc.list").read_text(encoding="utf-8").splitlines()
+        if line and "," in line
+    ]
+    validate_protected_domains([*domain_rules, *misc_rules])
     validate_core(args.core.resolve(), dist.resolve())
     report = json.loads((dist / "build-report.json").read_text())
-    report["validation"] = {"mihomo": "v1.19.29", "artifacts": "passed", "core": "passed"}
+    report["validation"] = {"mihomo": "v1.19.33", "artifacts": "passed", "core": "passed"}
     (dist / "build-report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n")
     manifest = {"schema": 1, "artifacts": artifacts, "degraded": any(source.get("fetch_status") == "stale" for source in report["sources"].values())}
     (dist / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")

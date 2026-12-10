@@ -50,6 +50,24 @@ TYPE_ORDER = {
 # rule-provider behavior for the bulk of the list, leaving only the handful of
 # DOMAIN-KEYWORD/IP-CIDR rules in a small classical leftover file.
 DOMAIN_TYPES = {"DOMAIN", "DOMAIN-SUFFIX"}
+PROTECTED_DOMAINS = frozenset(
+    {
+        "bytedance.com",
+        "apis.google.com",
+        "clientservices.googleapis.com",
+        "apple.com",
+        "icloud.com",
+        "microsoft.com",
+        "github.com",
+        "openai.com",
+        "anthropic.com",
+        "cloudflare.com",
+        "qq.com",
+        "weixin.qq.com",
+        "alipay.com",
+        "taobao.com",
+    }
+)
 
 
 @dataclass(frozen=True, order=True)
@@ -110,7 +128,7 @@ def _parse_hosts_line(item: str) -> ParsedRule | None:
         return None
     if fields[0] in {"0.0.0.0", "127.0.0.1", "::1"}:
         domain = _clean_domain(fields[1])
-        return ParsedRule("DOMAIN-SUFFIX", domain) if domain else None
+        return ParsedRule("DOMAIN", domain) if domain else None
     return None
 
 
@@ -229,6 +247,26 @@ def _has_parent_suffix(value: str, suffixes: Iterable[str]) -> bool:
     return any(".".join(labels[index:]) in suffix_set for index in range(1, len(labels)))
 
 
+def validate_protected_domains(
+    rules: Iterable[ParsedRule],
+    protected: Iterable[str] = PROTECTED_DOMAINS,
+) -> None:
+    """Fail the build if any rule blocks a critical domain or its parent suffix."""
+    protected_list = sorted(protected)
+    for rule in rules:
+        if rule.rule_type == "DOMAIN" and rule.value in protected_list:
+            raise RuntimeError(f"protected domain blocked by rule: {rule.render()}")
+        if rule.rule_type == "DOMAIN-SUFFIX":
+            suffix_dot = "." + rule.value
+            for domain in protected_list:
+                if domain == rule.value or domain.endswith(suffix_dot):
+                    raise RuntimeError(f"protected domain {domain} blocked by rule: {rule.render()}")
+        if rule.rule_type == "DOMAIN-KEYWORD":
+            for domain in protected_list:
+                if rule.value in domain:
+                    raise RuntimeError(f"protected domain {domain} blocked by rule: {rule.render()}")
+
+
 def validate_source_count(source: dict, parsed_count: int, previous_count: int | None = None) -> None:
     name = source["name"]
     min_rules = int(source.get("min_rules", 1))
@@ -267,6 +305,7 @@ def build_rules_from_sources(
         source_report[source["name"]] = {"url": source["url"], "parsed_rules": len(parsed), **metadata}
 
     rules = prune_shadowed_rules(collected)
+    validate_protected_domains(rules)
     report = {
         "sources": source_report,
         "total_rules": len(rules),

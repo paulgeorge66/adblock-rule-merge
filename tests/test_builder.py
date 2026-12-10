@@ -14,6 +14,7 @@ from adblock_merge.builder import (
     render_expanded_rules_yaml,
     render_rule_provider_text,
     split_rules_by_behavior,
+    validate_protected_domains,
     validate_source_count,
 )
 
@@ -39,7 +40,7 @@ payload:
             "DOMAIN-KEYWORD,adservice": ParsedRule("DOMAIN-KEYWORD", "adservice"),
             "1.2.3.0/24": ParsedRule("IP-CIDR", "1.2.3.0/24"),
             "||ads.example.org^": ParsedRule("DOMAIN-SUFFIX", "ads.example.org"),
-            "0.0.0.0 tracker.example.net": ParsedRule("DOMAIN-SUFFIX", "tracker.example.net"),
+            "0.0.0.0 tracker.example.net": ParsedRule("DOMAIN", "tracker.example.net"),
             "https://ads.example.net": ParsedRule("DOMAIN-SUFFIX", "ads.example.net"),
             "ad.example.test": ParsedRule("DOMAIN-SUFFIX", "ad.example.test"),
         }
@@ -86,7 +87,7 @@ bad_label_.example.com
             parse_rules(text),
             [
                 ParsedRule("DOMAIN-SUFFIX", "blocked.example.com"),
-                ParsedRule("DOMAIN-SUFFIX", "hostblocked.example.net"),
+                ParsedRule("DOMAIN", "hostblocked.example.net"),
             ],
         )
 
@@ -118,9 +119,9 @@ payload:
         self.assertEqual(
             parse_rules(text),
             [
-                ParsedRule("DOMAIN-SUFFIX", "ad.example.com"),
-                ParsedRule("DOMAIN-SUFFIX", "track.example.net"),
-                ParsedRule("DOMAIN-SUFFIX", "ipv6-ad.example.org"),
+                ParsedRule("DOMAIN", "ad.example.com"),
+                ParsedRule("DOMAIN", "track.example.net"),
+                ParsedRule("DOMAIN", "ipv6-ad.example.org"),
             ],
         )
 
@@ -258,6 +259,17 @@ payload:
             ]
         )
         self.assertEqual(text, "+.example.com\nexact.example.com\n")
+
+    def test_validate_protected_domains_rejects_exact_parent_and_keyword(self):
+        validate_protected_domains([ParsedRule("DOMAIN", "ads.apple.com"), ParsedRule("DOMAIN-SUFFIX", "ads.qq.com")])
+        for bad in [
+            ParsedRule("DOMAIN", "apis.google.com"),
+            ParsedRule("DOMAIN-SUFFIX", "bytedance.com"),
+            ParsedRule("DOMAIN-SUFFIX", "google.com"),
+            ParsedRule("DOMAIN-KEYWORD", "alipay"),
+        ]:
+            with self.subTest(bad=bad), self.assertRaisesRegex(RuntimeError, "protected domain"):
+                validate_protected_domains([bad])
 
 
 if __name__ == "__main__":
