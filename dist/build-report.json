@@ -2,7 +2,7 @@
   "sources": {
     "custom_adblock": {
       "url": "https://raw.githubusercontent.com/217heidai/adblockfilters/dist/adblockmihomo.yaml",
-      "parsed_rules": 281007,
+      "parsed_rules": 280524,
       "fetch_status": "validated"
     },
     "damengzhu_jiekouad": {
@@ -16,35 +16,35 @@
       "fetch_status": "validated"
     }
   },
-  "total_rules": 284322,
+  "total_rules": 283829,
   "behavior_split": {
-    "domains": 284322,
+    "domains": 283829,
     "misc": 0
   },
   "expanded_rules": {
     "path": "dist/reject-expanded.yaml",
-    "rules": 284322
+    "rules": 283829
   },
   "action_rule_parts": [
     {
       "path": "dist/reject-with-action-part-1.list",
-      "rules": 71012,
-      "bytes": 2983830
+      "rules": 70840,
+      "bytes": 2978913
     },
     {
       "path": "dist/reject-with-action-part-2.list",
-      "rules": 71457,
-      "bytes": 2983836
+      "rules": 71347,
+      "bytes": 2978909
     },
     {
       "path": "dist/reject-with-action-part-3.list",
-      "rules": 70471,
-      "bytes": 2983796
+      "rules": 70387,
+      "bytes": 2978893
     },
     {
       "path": "dist/reject-with-action-part-4.list",
-      "rules": 71382,
-      "bytes": 2983884
+      "rules": 71255,
+      "bytes": 2978944
     }
   ],
   "validation": {
