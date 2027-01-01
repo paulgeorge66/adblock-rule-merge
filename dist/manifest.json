@@ -2,19 +2,19 @@
   "schema": 1,
   "artifacts": {
     "reject-domains.list": {
-      "bytes": 5053660,
-      "sha256": "6bf68413223087472351f7a59a8a501573d1e6f0a52ca279a3efb94c1ec6e5de",
-      "rules": 220264
+      "bytes": 5053688,
+      "sha256": "d088ea7b7fb96fd1884c9c06c622935478f6970db0c8666043e39da002ed59e0",
+      "rules": 220266
     },
     "reject-domains.mrs": {
-      "bytes": 2122603,
-      "sha256": "0889da5d399d0badb3bc818556b6016aacc81449d818079528c145fdbc29ca78",
+      "bytes": 2122987,
+      "sha256": "ce2084d15d5a11ffe30e0f6dd8807c4fff912c83ec9e4ebb12a4a8a2c5e4ca41",
       "rules": null
     },
     "reject-expanded.yaml": {
-      "bytes": 10119732,
-      "sha256": "5faa90c3aef1e9b62b6c98b0ca6a3472939d9f93d574a449fbe84d3763f6cb68",
-      "rules": 220264
+      "bytes": 10119806,
+      "sha256": "5036827a720b18940bfdd3207c0128620f8eac8dbd506de3846f4490ba5b89ae",
+      "rules": 220266
     },
     "reject-misc.list": {
       "bytes": 0,
@@ -22,29 +22,29 @@
       "rules": 0
     },
     "reject-with-action-part-1.list": {
-      "bytes": 2309635,
-      "sha256": "80eb15028d51799170b2dd1db23c6e2844bede09d4ac7716d1f1911704d687c6",
-      "rules": 55195
+      "bytes": 2309672,
+      "sha256": "f216bc86db2e1fca452ef8c17eb91bf3d45aea5afdd796c086904bea74285fb9",
+      "rules": 55196
     },
     "reject-with-action-part-2.list": {
-      "bytes": 2309659,
-      "sha256": "46c92e4289085855f82e60657499ebb67e5737b3f127ff5913842480fcbdba9c",
+      "bytes": 2309658,
+      "sha256": "9c76fdb3e9b44b714673c26dc4d31c005efff50002897f1599c8045a23790e4d",
       "rules": 54598
     },
     "reject-with-action-part-3.list": {
-      "bytes": 2309633,
-      "sha256": "372244709b9cfb5cc0e65ec31d5840f5abdda243ed87fddbd521f2f730d2dfc5",
-      "rules": 54964
+      "bytes": 2309667,
+      "sha256": "40e6088d942d069587a0f93cff5966ff6dfb2c7f1e92f6e66a9c5a8b7dd2a524",
+      "rules": 54965
     },
     "reject-with-action-part-4.list": {
-      "bytes": 2309749,
-      "sha256": "7a42788ab32f750b17bbbe8b12b1ec56c883f3c771de098ae72be5b3b7cbef44",
+      "bytes": 2309745,
+      "sha256": "bf650930cb3239173149bac37e99f7f78f2d0a818945391d9fdc64563526d97a",
       "rules": 55507
     },
     "reject.list": {
-      "bytes": 7696828,
-      "sha256": "846dc2eeefd48cbd66415938187933275594bb93db36f24904518f3f5348f7d7",
-      "rules": 220264
+      "bytes": 7696880,
+      "sha256": "25b7d998b33401e65ba7f47b33f2e3e8a71afa5bef82934ae694c75061a0a410",
+      "rules": 220266
     }
   },
   "degraded": false

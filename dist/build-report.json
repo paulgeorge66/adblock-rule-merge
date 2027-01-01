@@ -7,7 +7,7 @@
     },
     "damengzhu_jiekouad": {
       "url": "https://raw.githubusercontent.com/damengzhu/banad/main/jiekouAD.txt",
-      "parsed_rules": 4510,
+      "parsed_rules": 4512,
       "fetch_status": "validated"
     },
     "dd_ad_supplement": {
@@ -16,35 +16,35 @@
       "fetch_status": "validated"
     }
   },
-  "total_rules": 220264,
+  "total_rules": 220266,
   "behavior_split": {
-    "domains": 220264,
+    "domains": 220266,
     "misc": 0
   },
   "expanded_rules": {
     "path": "dist/reject-expanded.yaml",
-    "rules": 220264
+    "rules": 220266
   },
   "action_rule_parts": [
     {
       "path": "dist/reject-with-action-part-1.list",
-      "rules": 55195,
-      "bytes": 2309635
+      "rules": 55196,
+      "bytes": 2309672
     },
     {
       "path": "dist/reject-with-action-part-2.list",
       "rules": 54598,
-      "bytes": 2309659
+      "bytes": 2309658
     },
     {
       "path": "dist/reject-with-action-part-3.list",
-      "rules": 54964,
-      "bytes": 2309633
+      "rules": 54965,
+      "bytes": 2309667
     },
     {
       "path": "dist/reject-with-action-part-4.list",
       "rules": 55507,
-      "bytes": 2309749
+      "bytes": 2309745
     }
   ],
   "validation": {
